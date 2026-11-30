@@ -35,11 +35,14 @@ LEAD, GAP, TAIL = 0.30, 0.20, 0.45
 
 FONT_DIR = Path("C:/Windows/Fonts")
 F_TITLE = str(FONT_DIR / "NotoSerifSC-VF.ttf")
-F_SUB = str(FONT_DIR / "msyhbd.ttc")
-F_BODY = str(FONT_DIR / "msyh.ttc")
+F_SUB = str(FONT_DIR / "NotoSansSC-VF.ttf") + "#700"    # 思源黑体粗体（剪辑规范：不用微软雅黑）
+F_BODY = str(FONT_DIR / "NotoSansSC-VF.ttf") + "#400"
 
 
 def font(path, size, weight=None):
+    if "#" in path:                                      # "字体文件#字重"
+        path, w = path.rsplit("#", 1)
+        weight = weight or int(w)
     f = ImageFont.truetype(path, size)
     if weight and path.endswith("VF.ttf"):
         try:

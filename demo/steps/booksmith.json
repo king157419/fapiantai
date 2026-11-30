@@ -1,0 +1,203 @@
+{
+ "name": "booksmith",
+ "url": "http://127.0.0.1:18299/booksmith/login",
+ "viewport": [
+  1280,
+  800
+ ],
+ "scale": 2,
+ "never_click": [
+  "/approve",
+  "/cancel",
+  "btn-link",
+  "logout",
+  "打回重做",
+  "注册并登录"
+ ],
+ "steps": [
+  {
+   "act": "第一次用",
+   "sub": "先找负责人要一个邀请码"
+  },
+  {
+   "pause": 1600
+  },
+  {
+   "click": "header a[href$='/register']"
+  },
+  {
+   "act": "用邀请码注册",
+   "sub": "邀请码、用户名、两遍密码"
+  },
+  {
+   "type": "K7QM-2XPA-9WDN",
+   "into": "input[name=code]"
+  },
+  {
+   "type": "王同学",
+   "into": "input[name=username]"
+  },
+  {
+   "type": "demo-pass-2026",
+   "into": "input[name=password]"
+  },
+  {
+   "type": "demo-pass-2026",
+   "into": "input[name=password2]"
+  },
+  {
+   "hover": "form button.btn-primary",
+   "zoom": 1.7,
+   "pauseAfter": 1500
+  },
+  {
+   "click": "main a[href$='/login'] >> nth=-1"
+  },
+  {
+   "act": "以后直接登录"
+  },
+  {
+   "type": "王同学",
+   "into": "input[name=username]"
+  },
+  {
+   "type": "demo-pass-2026",
+   "into": "input[name=password]"
+  },
+  {
+   "click": "form button[type=submit]",
+   "pauseAfter": 1000
+  },
+  {
+   "act": "四种教材工具",
+   "sub": "书稿维护 · 章节习题 · 教学课件 · 新章撰写"
+  },
+  {
+   "hover": "a.tool-card >> nth=0",
+   "frame": "a.tool-card >> xpath=..",
+   "zoom": 1.45,
+   "at": [
+    0.35,
+    0.7
+   ],
+   "pauseAfter": 1100
+  },
+  {
+   "hover": "a.tool-card >> nth=1",
+   "frame": "a.tool-card >> xpath=..",
+   "zoom": 1.45,
+   "at": [
+    0.35,
+    0.7
+   ],
+   "pauseAfter": 1100
+  },
+  {
+   "hover": "a.tool-card >> nth=2",
+   "frame": "a.tool-card >> xpath=..",
+   "zoom": 1.45,
+   "at": [
+    0.35,
+    0.7
+   ],
+   "pauseAfter": 1100
+  },
+  {
+   "hover": "a.tool-card >> nth=3",
+   "frame": "a.tool-card >> xpath=..",
+   "zoom": 1.45,
+   "at": [
+    0.35,
+    0.7
+   ],
+   "pauseAfter": 1300
+  },
+  {
+   "act": "新建一个书稿维护任务",
+   "sub": "需求写具体：哪一章、哪张表、改什么"
+  },
+  {
+   "click": "a.tool-card >> nth=0"
+  },
+  {
+   "type": "核实第 1 章表 1-6 Qwen 一行",
+   "into": "input[name=title]"
+  },
+  {
+   "type": "核实第 1 章表 1-6 里 Qwen 那一行的发布时间和上下文长度，以官方发布页为准；有错就改，写明出处。",
+   "into": "textarea[name=request]"
+  },
+  {
+   "select": "第 1 章 大语言模型概述",
+   "in": "select[name=chapter]",
+   "pauseAfter": 900
+  },
+  {
+   "click": "form button.btn-primary",
+   "pauseAfter": 2500
+  },
+  {
+   "act": "提交后看进度",
+   "sub": "一次跑一个任务，可以先关掉网页"
+  },
+  {
+   "hover": ".progress-card",
+   "zoom": 1.5,
+   "pauseAfter": 2500
+  },
+  {
+   "cut_start": true
+  },
+  {
+   "click": "nav a[href$='/tasks']"
+  },
+  {
+   "cut_end": "几分钟后 · 做完了"
+  },
+  {
+   "act": "做完后看结果",
+   "sub": "改了什么、依据是什么，都写在这里"
+  },
+  {
+   "click": "a[href$='/tasks/3']",
+   "pauseAfter": 1200
+  },
+  {
+   "scroll": {
+    "to": "h2:has-text('改了什么'), h3:has-text('改了什么')",
+    "block": "start"
+   },
+   "pauseAfter": 2600
+  },
+  {
+   "scroll": {
+    "to": "section.card:has-text('改动对比')",
+    "block": "start"
+   },
+   "pauseAfter": 2800
+  },
+  {
+   "act": "不满意就打回",
+   "sub": "写清哪里要改，它接着改"
+  },
+  {
+   "type": "表格里写成「DeepSeek-V4 预览版」，和官方叫法一致。",
+   "into": "textarea[name=feedback]"
+  },
+  {
+   "hover": ".review-box button.btn:has-text('打回重做')",
+   "zoom": 1.7,
+   "pauseAfter": 1600
+  },
+  {
+   "act": "看看别的同学在做什么"
+  },
+  {
+   "click": "nav a[href$='/tasks']"
+  },
+  {
+   "click": "a[href*='scope=all']",
+   "pauseAfter": 2600
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+  "name": "BookSmith 使用教程",
+  "src": "http://127.0.0.1:18199/booksmith/login",
+  "viewport": [
+    900,
+    1000
+  ],
+  "boot_wait": 1500,
+  "card": "landscape",
+  "footer": "BookSmith 教材协作 · 课程小组内部使用",
+  "product_docs": [],
+  "link_note": "内部工具，不对外分发。置顶评论写「网址和邀请码找负责人要」，不要写任何网址。",
+  "product_note": "这是给课程小组同学看的使用教程，不是宣传片。BookSmith 是我们自己做的教材协作网站，背后是一个写书的智能体，帮我们一起写一本教材。同学们第一次用，视频要教会他们：1）先找负责人要邀请码；2）在「邀请码注册」页填邀请码、用户名和密码注册；3）以后在登录页登录；4）首页有四种工具：书稿维护（改错、核实数据）、章节习题（出学生版和教师版）、教学课件（出可编辑的 PPT，推荐用上海大学模板）、新章撰写（先出大纲，人改好确认后才写正文）；3）新建任务时需求要写具体：第几章、哪一节、出几道题、什么难度；章节号在下拉框里选，只能选自己负责的章；4）提交后在任务页看进度，一次只跑一个任务，有人在前面会排队，可以关掉网页过会儿再来；5）做完后在页面里直接看 PDF，学生版没有答案，教师版有答案和解析；6）不满意就在页面底部写修改意见，点打回重做，它会在原来的基础上接着改；7）在「全部」里能看到别的同学的任务，方便互相参考；8）满意后把链接发到微信群互评，最后由负责人统一合并进正式书稿，合并前正式书稿不会变，所以放心试。顶部「使用说明」页有完整说明和需求范例。语气像同学之间讲解，口语、简洁，不要营销腔，不要说'家人们''宝子'。不要提模型名字、服务器、费用等技术细节。",
+  "never_click": [
+    "/approve",
+    "/cancel",
+    "btn-link",
+    "logout",
+    "reject-form button"
+  ],
+  "never_key": [
+    "Delete"
+  ],
+  "steps": [
+    {
+      "shot": "login",
+      "desc": "登录页：左边是四种工具，右边填用户名和密码；第一次用还没有账号，先点右上角「邀请码注册」"
+    },
+    {
+      "click": "a[href$='/register']"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "type": "input[name=code]",
+      "text": "K7QM-2XPA-9WDN"
+    },
+    {
+      "type": "input[name=username]",
+      "text": "王同学"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "demo-pass-2026"
+    },
+    {
+      "type": "input[name=password2]",
+      "text": "demo-pass-2026"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "register",
+      "desc": "注册页：填负责人给的邀请码、用户名、两遍密码，点「注册并登录」（演示里没有真的提交）"
+    },
+    {
+      "click": "a[href$='/login'] >> nth=-1"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "login_again",
+      "desc": "以后再来就直接在登录页填用户名和密码登录"
+    },
+    {
+      "type": "input[name=username]",
+      "text": "王同学"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "demo-pass-2026"
+    },
+    {
+      "click": "form button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "home",
+      "desc": "登录后的首页：上面四张卡片就是四种工具——书稿维护、章节习题、教学课件、新章撰写；下面是我的任务和今天的额度"
+    },
+    {
+      "click": "nav a[href$='/help']"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "help",
+      "desc": "顶部「使用说明」：上手步骤、四种工具分别怎么写需求的例子，第一次用先看一遍"
+    },
+    {
+      "scroll": ".help-table",
+      "block": "center"
+    },
+    {
+      "shot": "help_table",
+      "clip": [
+        0,
+        100,
+        900,
+        700
+      ],
+      "desc": "放大四种工具的表格：每种工具什么时候用、需求怎么写、会拿到什么、大约多久"
+    },
+    {
+      "click": "nav a[href$='/tasks/new']"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "click": "label.kind-option:has(input[value=exercises]) .kind-card"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "new_task",
+      "desc": "新建任务：先选工具，这里选「习题」"
+    },
+    {
+      "type": "input[name=title]",
+      "text": "第 4 章 4.2 节习题"
+    },
+    {
+      "type": "textarea[name=request]",
+      "text": "第 4 章 4.2 节出 6 道题：3 道选择、2 道简答、1 道计算，难度中等，计算题用真实模型的参数。"
+    },
+    {
+      "type": "[name=chapter]",
+      "text": "4"
+    },
+    {
+      "type": "input[name=count]",
+      "text": "6"
+    },
+    {
+      "type": "input[name=sections]",
+      "text": "4.2"
+    },
+    {
+      "wait": 400
+    },
+    {
+      "shot": "form_filled",
+      "desc": "需求写具体：第 4 章 4.2 节，6 道题，几道选择几道简答，什么难度；章节号在下拉框里选（只能选自己负责的章），范围也填上"
+    },
+    {
+      "scroll": "form button[type=submit]",
+      "block": "center"
+    },
+    {
+      "click": "form[data-kind-form] button[type=submit]"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "progress",
+      "desc": "提交后进入任务页，右边实时显示进度；前面有人就排队，可以关掉网页，过会儿再来看"
+    },
+    {
+      "wait": 9000
+    },
+    {
+      "click": "nav a[href$='/tasks']"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "click": "a[href$='/tasks/3']"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "result_pdf",
+      "desc": "做完的任务，状态是「待审核」：上面是需求和智能体的说明，列出每道题考什么、答案是什么"
+    },
+    {
+      "scroll": ".pdfv",
+      "block": "start",
+      "ms": 1500
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "student_pdf",
+      "desc": "往下是 PDF 预览，直接在网页里看：学生版没有答案"
+    },
+    {
+      "click": ".pdf-tabs > * >> nth=1"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "scroll": ".pdfv",
+      "block": "start",
+      "ms": 900
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "shot": "teacher_pdf",
+      "desc": "切到教师版：每道题都有答案和解析"
+    },
+    {
+      "scroll": ".reject-form",
+      "block": "center"
+    },
+    {
+      "type": ".reject-form textarea",
+      "text": "第 3 题的计算太简单，换成估算 7B 模型推理时需要多少显存，步骤写细一点。"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "reject",
+      "desc": "不满意就在底部写修改意见（最好带题号或页码），点「打回重做」，它会在原来的基础上接着改"
+    },
+    {
+      "click": "nav a[href$='/tasks']"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "click": "a[href*='scope=all']"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "all_tasks",
+      "desc": "点「全部」能看到其他同学的任务，方便互相参考；满意后把任务链接发到微信群互评，最后由负责人统一合并进书稿"
+    }
+  ],
+  "fit": true,
+  "click_zoom": 1.3
+}

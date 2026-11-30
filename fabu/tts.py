@@ -41,7 +41,7 @@ def _norm(src, dst):
                     "-ar", "24000", "-ac", "1", str(dst)], check=True)
 
 
-def tts_deepseek(text, dst, voice="stella", tries=4):
+def tts_deepseek(text, dst, voice="stella", tries=7):
     # 走本机代理时偶尔会断 TLS 连接（SSL EOF / 超时），等几秒重试
     import time
     for k in range(tries):
@@ -51,7 +51,7 @@ def tts_deepseek(text, dst, voice="stella", tries=4):
             if k == tries - 1:
                 raise
             print(f"  ! 配音请求失败，{3 * (k + 1)} 秒后重试：{str(e)[:80]}")
-            time.sleep(3 * (k + 1))
+            time.sleep(min(20, 3 * (k + 1)))
 
 
 def _tts_deepseek_once(text, dst, voice):

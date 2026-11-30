@@ -48,8 +48,9 @@ def main():
     ap.add_argument("--fresh", action="store_true", help="删掉旧的配音缓存，全部重新合成（记账才准）")
     ap.add_argument("--human-min", type=float, help="这次人工花的分钟数（写 tour 文件、看片），记进账本")
     ap.add_argument("--note", default="", help="账本备注")
-    ap.add_argument("--renderer", default="remotion", choices=["remotion", "ffmpeg"],
-                    help="remotion（默认）：真实录屏 + 鼠标轨迹 + 点击放大；ffmpeg：旧版，截图平移")
+    ap.add_argument("--allow-gaps", action="store_true", help="tour 检查发现有流程步骤没拍到时也继续出片（不推荐）")
+    ap.add_argument("--renderer", default="edit", choices=["edit", "remotion", "ffmpeg"],
+                    help="edit（默认）：剪辑版，剪掉空等、全景/特写切换、短句字幕；remotion：旧版固定版式；ffmpeg：最早的截图平移")
     a = ap.parse_args()
     load_env()
     tour_path = Path(a.tour).resolve()
@@ -65,11 +66,19 @@ def main():
     LEDGER.reset()
     t0 = time.perf_counter()
 
+    if not a.skip_capture and a.renderer == "edit" and a.llm == "deepseek":
+        print("⓪ 检查 tour：作品说明里的每个步骤录屏里有没有拍到")
+        from fabu.lint_tour import lint, product_text_of
+        missing = lint(tour, product_text_of(tour, tour_path))
+        if missing and not a.allow_gaps:
+            raise SystemExit(f"有 {len(missing)} 个步骤录屏里拍不到（上面打 ✗ 的），先在 tour 里补上操作和 shot 再出片；"
+                             "确实不想拍的，加 --allow-gaps 跳过，并在稿子里用「卡:」字卡讲。")
+
     print("① 截图")
     with LEDGER.step("截图"):
         if a.skip_capture and (out / "shots.json").exists() and (a.renderer == "ffmpeg" or (out / "rec" / "events.json").exists()):
             shots = json.loads((out / "shots.json").read_text(encoding="utf-8"))
-        elif a.renderer == "remotion":
+        elif a.renderer in ("edit", "remotion"):
             from fabu.record import record
             _, shots = record(tour_path, out)
         else:
@@ -77,7 +86,7 @@ def main():
 
     print("② 写讲解稿和文案")
     product = ""
-    for name in tour.get("product_docs", ["PRODUCT.md", "README.md"]):
+    for name in tour.get("product_docs", [] if tour.get("product_note") else ["PRODUCT.md", "README.md"]):
         if (src / name).exists():
             product += (src / name).read_text(encoding="utf-8") + "\n"
     product += tour.get("product_note", "")
@@ -90,7 +99,10 @@ def main():
 
     print("④ 合成视频")
     with LEDGER.step("合成"):
-        if a.renderer == "remotion":
+        if a.renderer == "edit":
+            from fabu.edit_build import render
+            video = render(tour, script, plan, out)
+        elif a.renderer == "remotion":
             from fabu.remotion_build import render
             video = render(tour, script, plan, out)
         else:

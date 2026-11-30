@@ -148,6 +148,13 @@ def build_props(tour, script, plan, out_dir):
         y0 = 340 + (1480 - (card_h + 40 + 230)) // 2
         g = {"x": (1080 - card_w) // 2, "y": y0, "w": card_w, "h": card_h, "r": 36, "sub_y": y0 + card_h + 40,
              "mode": "phone"}
+    elif tour.get("fit"):
+        # 宽屏整屏模式：卡片宽高比和录屏一样，平时能看到整个屏幕，只在点击和 clip 处推近，再拉回整屏
+        card_w = tour.get("card_w", 1020)
+        card_h = round(card_w * vh / vw)
+        y0 = 340 + (1480 - (card_h + 40 + 230)) // 2
+        g = {"x": (1080 - card_w) // 2, "y": y0, "w": card_w, "h": card_h, "r": 24, "sub_y": y0 + card_h + 40,
+             "mode": "fit"}
     else:
         card_h = tour.get("card_h", 820)
         y0 = 340 + (1480 - (card_h + 40 + 230)) // 2
@@ -202,7 +209,7 @@ def build_props(tour, script, plan, out_dir):
             for e in evs:
                 to = to_out(e["t"])
                 if e["type"] == "click":
-                    target = clampc(s0 * 1.45, e["x"], e["y"])
+                    target = clampc(s0 * (tour.get("click_zoom") or 1.45), e["x"], e["y"])
                     last = clampc(s0, e["x"], e["y"])
                     if to - 0.85 > zoomed_until + 0.1:
                         key(to - 0.85, cam[-1] if cam and cam[-1]["t"] <= to - 0.85 else full)

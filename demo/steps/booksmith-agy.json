@@ -1,0 +1,242 @@
+{
+  "name": "booksmith-agy",
+  "url": "http://127.0.0.1:18299/booksmith/login",
+  "viewport": [1280, 800],
+  "scale": 2,
+  "never_click": [
+    "/approve",
+    "/cancel",
+    "logout",
+    "btn-link",
+    "打回重做",
+    "注册并登录",
+    "取消任务",
+    "退出"
+  ],
+  "steps": [
+    {
+      "act": "先找负责人要邀请码",
+      "sub": "第一次用点右上角「邀请码注册」"
+    },
+    {
+      "pause": 2000
+    },
+    {
+      "click": "header a[href$='/register']",
+      "pauseAfter": 950
+    },
+    {
+      "act": "用邀请码注册账号",
+      "sub": "填邀请码、用户名和两遍密码"
+    },
+    {
+      "type": "K7QM-2XPA-9WDN",
+      "into": "input[name=code]",
+      "pauseAfter": 450
+    },
+    {
+      "type": "王同学",
+      "into": "input[name=username]",
+      "pauseAfter": 450
+    },
+    {
+      "type": "demo-pass-2026",
+      "into": "input[name=password]",
+      "pauseAfter": 400
+    },
+    {
+      "type": "demo-pass-2026",
+      "into": "input[name=password2]",
+      "pauseAfter": 450
+    },
+    {
+      "hover": "form button.btn-primary",
+      "frame": "input[name=password2]",
+      "zoom": 1.36,
+      "pauseAfter": 1500
+    },
+    {
+      "pause": 1200
+    },
+    {
+      "click": "main a[href$='/login'] >> nth=-1",
+      "pauseAfter": 950
+    },
+    {
+      "act": "以后直接登录",
+      "sub": "输用户名和密码进入工作台"
+    },
+    {
+      "type": "王同学",
+      "into": "input[name=username]",
+      "zoom": 1,
+      "pauseAfter": 450
+    },
+    {
+      "type": "demo-pass-2026",
+      "into": "input[name=password]",
+      "zoom": 1,
+      "pauseAfter": 500
+    },
+    {
+      "click": "form button[type=submit]",
+      "pauseAfter": 1000
+    },
+    {
+      "act": "首页四种教材工具",
+      "sub": "书稿维护 · 章节习题 · 教学课件 · 新章撰写"
+    },
+    {
+      "hover": "a.tool-card >> nth=0",
+      "at": [0.5, 0.65],
+      "pauseAfter": 850
+    },
+    {
+      "hover": "a.tool-card >> nth=1",
+      "at": [0.5, 0.65],
+      "pauseAfter": 850
+    },
+    {
+      "hover": "a.tool-card >> nth=2",
+      "at": [0.5, 0.65],
+      "pauseAfter": 850
+    },
+    {
+      "hover": "a.tool-card >> nth=3",
+      "at": [0.5, 0.65],
+      "pauseAfter": 1000
+    },
+    {
+      "act": "新建书稿维护任务",
+      "sub": "需求写具体：哪一章、哪张表、按什么依据改"
+    },
+    {
+      "click": "a.tool-card >> nth=0",
+      "pauseAfter": 900
+    },
+    {
+      "scroll": {
+        "by": 310
+      },
+      "pauseAfter": 450
+    },
+    {
+      "type": "统一第 1 章「混合专家模型」术语写法",
+      "into": "input[name=title]",
+      "pauseAfter": 450
+    },
+    {
+      "type": "把第 1 章正文与图表里「混合专家」「专家混合」统一改成「混合专家模型」，核对首次出现处的全称括注是否规范。",
+      "into": "textarea[name=request]",
+      "pauseAfter": 550
+    },
+    {
+      "select": "第 1 章 大语言模型概述",
+      "in": "select[name=chapter]",
+      "pauseAfter": 800
+    },
+    {
+      "click": "form button.btn-primary",
+      "pauseAfter": 1100
+    },
+    {
+      "act": "提交后看实时进度",
+      "sub": "后台自动检索、改稿和编译，不用一直守着"
+    },
+    {
+      "hover": ".progress-card",
+      "zoom": 1.45,
+      "pauseAfter": 2500
+    },
+    {
+      "pause": 1200
+    },
+    {
+      "cut_start": true
+    },
+    {
+      "click": "nav a[href$='/tasks']"
+    },
+    {
+      "scroll": {
+        "to": "a[href$='/tasks/3']",
+        "block": "center"
+      }
+    },
+    {
+      "cut_end": "几分钟后 · 做完了"
+    },
+    {
+      "pause": 950
+    },
+    {
+      "act": "做完后看改了什么",
+      "sub": "修改说明、文献出处和原文对比都在同一页"
+    },
+    {
+      "click": "a[href$='/tasks/3']",
+      "pauseAfter": 1400
+    },
+    {
+      "scroll": {
+        "to": "h2:has-text('改了什么'), h3:has-text('改了什么')",
+        "block": "start"
+      },
+      "pauseAfter": 2700
+    },
+    {
+      "act": "对照查看原文改动",
+      "sub": "删了哪行、加了哪行都标得清清楚楚"
+    },
+    {
+      "scroll": {
+        "to": "section.card:has-text('改动对比')",
+        "block": "start"
+      },
+      "pauseAfter": 2800
+    },
+    {
+      "act": "不满意就写意见打回",
+      "sub": "写清怎么改，智能体会接着改"
+    },
+    {
+      "scroll": {
+        "to": ".review-box",
+        "block": "center"
+      },
+      "pauseAfter": 500
+    },
+    {
+      "type": "表格里统一写成「DeepSeek-V4 预览版」，和官方发布页叫法保持一致。",
+      "into": "textarea[name=feedback]",
+      "pauseAfter": 450
+    },
+    {
+      "hover": ".review-box button.btn:has-text('打回重做')",
+      "zoom": 1.45,
+      "pauseAfter": 1600
+    },
+    {
+      "pause": 1200
+    },
+    {
+      "act": "在「全部」里看其他同学的任务",
+      "sub": "谁在改哪一章、做到哪一步都能看到"
+    },
+    {
+      "click": "nav a[href$='/tasks']",
+      "pauseAfter": 800
+    },
+    {
+      "click": "a[href*='scope=all']",
+      "pauseAfter": 600
+    },
+    {
+      "scroll": {
+        "to": "a[href*='scope=all']",
+        "block": "start"
+      },
+      "pauseAfter": 2800
+    }
+  ]
+}

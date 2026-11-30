@@ -46,9 +46,30 @@ D:\conda\miniconda3\python.exe run.py tours\11-xiaohai-riji.json --llm deepseek 
 - `cover_art` + `"cover_fit": "contain"`：封面图整张放进去不裁（适合纯色底的拼图，例：`tours/art/03-kintsu-vessels.png`）。
 - `product_docs` / `product_note`：给写稿模型看的作品说明，可以不用 README、自己写一段。`link_note`：发布包里的链接提醒。
 
-## 成片用 Remotion 渲染（默认）
+## 剪辑版（默认，2026-11-28 起）
 
-`run.py` 默认 `--renderer remotion`；旧版截图平移用 `--renderer ffmpeg`。
+`run.py` 默认 `--renderer edit`。目的是成片看起来像人剪的，不是一个版式从头放到尾。规则全在 `docs/剪辑规范.md`，代码在 `fabu/edit_build.py`（排时间轴）和 `remotion/src/Edit.jsx`（画面）。要点：
+
+- **剪掉空等、操作加速**：录屏里没人操作、画面也没变的时间全部剪掉；打字和连续点击比讲解长就加速。
+- **全景和特写**：翻页硬切回全景；讲到哪一块，卡片变高、推到那一块，字能看清；内容放不下就慢慢平移；镜头任何时候都不死停。
+- **特写对准哪**：录屏时每个镜头自动采集页面上的区块（表单、卡片、表格、按钮），写稿模型给每句话选一个；另外还有点击位置、输入框和 tour 里的 `clip`。
+- **打字是真打的**：`type` 步骤先点输入框，再一个字一个字打。
+- **字幕**：一次一小句、不带标点、按配音停顿对时间，关键词换强调色。
+- **开场大字、章节小标题、分段进度条、片尾卡、窗口外框、放大的光标**。
+- **背景音乐**：`assets/bgm/` 里的免费授权音乐，人说话时自动压低。tour 里 `"bgm": false` 关掉。
+- **自检多一项**：`--verify` 会报告画面死停超过 0.8 秒的地方。
+- **流程不跳步**（第 ⓪ 步，`fabu/lint_tour.py`）：录屏前对照作品说明和 tour 的镜头清单，要观众亲手做的步骤没拍到就停下，告诉你在 tour 里补什么。
+- **说到哪样就圈哪样**：口播里出现画面上卡片、按钮的原名，说到的那一刻在录屏上把它框出来、其余压暗；列举几样就依次圈。
+- **画外话出字卡**：稿子里某句的 `focus` 写 `"卡:要点"`，录屏压淡、中间出要点卡。写稿后的自动核对会把「说的事画面上没有」的句子改成字卡。
+- **对齐检查和审片包**：每次出片写 `对齐检查.txt`（每句口播在画面上是圈出 / 特写 / 字卡 / 全景）；`--verify` 再出 `审片包.md` 和 `抽帧_*.jpg`，给没看过制作过程的审片者用。
+
+做法参考了神烦老狗的 DogSC（Mac 录屏剪辑工具）、开源剪辑技能 video-shotcraft / video-talkcraft 的公开规则（原文在 `vendor/ref/`），以及 Remotion / HyperFrames 的逐词高亮字幕、OpenScreen 的点击驱动缩放。
+
+Claude Code 和 Antigravity 共用同一份技能（`~/.claude/skills/fapiantai/SKILL.md`；Antigravity 那边 `~/.gemini/config/skills/fapiantai/SKILL.md` 是指针）。
+
+## 旧版：固定版式的 Remotion 渲染（`--renderer remotion`）
+
+最早的截图平移版是 `--renderer ffmpeg`。
 
 1. **真实录屏**（`fabu/record.py`）：Playwright 按 tour 操作一遍，用 Chrome 的录屏接口（CDP `Page.startScreencast`）录下全过程，按 30fps 的时间网格取帧编码成 `rec/rec.mp4`；同时记下每次鼠标移动、点击、按键的时间和坐标（`rec/events.json`）。每个镜头点完后停 7 秒，给配音留画面。
 2. **排时间轴**（`fabu/remotion_build.py`）：句间停顿按标点和语气定；每段从「为这个镜头做的第一个动作」开始播录屏，动作比配音长就加速（最多 1.6 倍）；镜头在点击前推近、点完拉远，写了 `clip` 的镜头推到那一块；字幕按逗号断行；点击时混进一声轻「咔哒」；最后响度统一到 -16 LUFS。
